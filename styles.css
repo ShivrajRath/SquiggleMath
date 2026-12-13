@@ -4,6 +4,7 @@
    ========================================================= */
 
 :root {
+  color-scheme: only light;
   --ink: #1f2a44;
   --ink-soft: #53617e;
   --ink-faint: #8390a8;
@@ -4365,6 +4366,25 @@ ul, ol {
   display: none;
 }
 
+/* Mobile browsers in dark mode (Chrome, Samsung Internet, Firefox) auto-dark
+   light pages, and that inversion also reached the print preview: sheets came
+   out white-on-black. `color-scheme: only light` turns auto dark off for the
+   sheet, and `forced-color-adjust: none` keeps its ink colours in forced
+   colours mode. */
+.print-page,
+#print-area,
+#print-canvas .worksheet,
+#print-canvas .worksheet::before,
+#print-canvas .worksheet::after,
+#print-canvas .worksheet *,
+#print-area .worksheet,
+#print-area .worksheet::before,
+#print-area .worksheet::after,
+#print-area .worksheet * {
+  color-scheme: only light;
+  forced-color-adjust: none;
+}
+
 @media print {
   @page {
     size: A4 portrait;
@@ -4419,9 +4439,14 @@ ul, ol {
     break-after: auto;
   }
 
+  html,
+  body.print-page,
+  #print-area,
   #print-area .worksheet *,
   #print-area .worksheet::before,
   #print-area .worksheet::after {
+    color-scheme: only light !important;
+    forced-color-adjust: none !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
