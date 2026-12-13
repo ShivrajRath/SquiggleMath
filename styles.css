@@ -4393,6 +4393,7 @@ ul, ol {
     width: 210mm;
     margin: 0;
     padding: 0;
+    background-color: #fff !important;
   }
 
   #print-area .worksheet {
@@ -4406,6 +4407,7 @@ ul, ol {
     border-radius: 0;
     box-shadow: none;
     overflow: hidden;
+    background-color: #fff !important;
     page-break-inside: avoid;
     break-inside: avoid;
     page-break-after: always;
