@@ -1351,8 +1351,8 @@
 .worksheet--prek .trace-row__copies { gap: 3px; }
 .worksheet--prek .trace-row__write { height: 38px; border-bottom-width: 2px; }
 .worksheet--prek .trace-row__deco { display: block; width: 30px; font-size: 18px; }
-.worksheet--prek .trace-grid--compact .trace-row { min-height: 48px; }
-.worksheet--prek .trace-grid--compact .trace-glyph { width: 40px; height: 44px; }
+.worksheet--prek .trace-grid--compact .trace-row { min-height: 44px; }
+.worksheet--prek .trace-grid--compact .trace-glyph { width: 40px; height: 40px; }
 
 .worksheet--prek .problem-grid { grid-template-columns: 1fr; gap: 12px; }
 .worksheet--prek .problem { min-height: 78px; gap: 14px; }
@@ -1473,9 +1473,22 @@
    ========================================================= */
 
 @media print {
-  #print-area .worksheet--prek { padding: 6mm 10mm; }
-  #print-area .worksheet--k { padding: 6mm 10.5mm; }
-  #print-area .worksheet--g1 { padding: 6mm 10.5mm; }
+  #print-area .worksheet--prek { padding: 5mm 10mm; }
+  #print-area .worksheet--k { padding: 5mm 10.5mm; }
+  #print-area .worksheet--g1 { padding: 5mm 10.5mm; }
+
+  /* US Letter is 18 mm shorter than A4. Tighten the vertical rhythm a
+     little in print so every sheet still fits one page on both papers. */
+  #print-area .worksheet .ws-title { padding-top: 8px; }
+  #print-area .worksheet .ws-meta { margin-top: 6px; }
+  #print-area .worksheet .ws-steps { margin-top: 8px; }
+  #print-area .worksheet .ws-instruction { margin: 8px 0 10px; }
+  #print-area .worksheet .ws-body { gap: 8px; }
+  #print-area .worksheet .ws-block { gap: 8px; }
+  #print-area .worksheet .ws-mascot { margin-top: 6px; padding: 6px 12px; }
+  #print-area .worksheet .ws-grownup { margin-top: 5px; padding: 7px 12px; }
+  #print-area .worksheet .ws-reward { margin-top: 8px; padding: 7px 12px; }
+  #print-area .worksheet .ws-footer { margin-top: 9px; padding-top: 8px; }
 
   #print-area .ws-mascot,
   #print-area .ws-grownup,

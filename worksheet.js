@@ -41,7 +41,6 @@ const state = {
   result: null,
   includeKey: false,
   invalidId: false,
-  titleBefore: null,
   resizeFrame: null,
   toastTimer: null,
 };
@@ -183,6 +182,7 @@ function render() {
   els.canvas.innerHTML = result.html;
   addThinkingSpace(els.canvas);
   syncHeader();
+  preparePrintArea();
 
   fitPreview();
   scheduleFit();
@@ -198,13 +198,12 @@ function updateUrl() {
   window.history.replaceState(null, '', url);
 }
 
+/* The print copy stays in the DOM at all times. Some phone browsers fire
+   `beforeprint` late or not at all, so we never wait for it. */
 function preparePrintArea() {
   if (!state.result) return;
   const sheets = $$('.worksheet', els.canvas);
   if (!sheets.length) return;
-
-  if (state.titleBefore === null) state.titleBefore = document.title;
-  document.title = `${state.result.title} | SquiggleMath`;
 
   els.printArea.innerHTML = '';
   sheets.forEach((sheet) => {
@@ -215,16 +214,15 @@ function preparePrintArea() {
     const soft = sheet.style.getPropertyValue('--ws-accent-soft');
     if (accent) clone.style.setProperty('--ws-accent', accent);
     if (soft) clone.style.setProperty('--ws-accent-soft', soft);
+    // Pin the paper and ink colours on the sheet itself. Safari only prints
+    // them reliably when they sit here, not in an inherited rule.
+    clone.style.backgroundColor = '#ffffff';
+    clone.style.backgroundImage = 'none';
+    clone.style.color = '#1f2a44';
+    clone.style.webkitPrintColorAdjust = 'exact';
+    clone.style.setProperty('print-color-adjust', 'exact');
     els.printArea.appendChild(clone);
   });
-}
-
-function cleanupPrintArea() {
-  els.printArea.innerHTML = '';
-  if (state.titleBefore !== null) {
-    document.title = state.titleBefore;
-    state.titleBefore = null;
-  }
 }
 
 function showToast(message) {
@@ -248,7 +246,6 @@ function bindEvents() {
 
   window.addEventListener('resize', scheduleFit);
   window.addEventListener('beforeprint', preparePrintArea);
-  window.addEventListener('afterprint', cleanupPrintArea);
 
   document.addEventListener('keydown', (event) => {
     if (event.key.toLowerCase() !== 'p' || event.metaKey || event.ctrlKey || event.altKey) return;
