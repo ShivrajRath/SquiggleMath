@@ -56,6 +56,11 @@
   background: var(--yellow);
 }
 
+.print-bar__back:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
 .print-bar__title {
   min-width: 0;
 }
@@ -68,6 +73,29 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--pink-deep);
+}
+
+/* The grade in the header is the link back to that grade's list page. */
+a.print-bar__eyebrow {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a.print-bar__eyebrow::after {
+  content: " \203A";
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+a.print-bar__eyebrow:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+a.print-bar__eyebrow:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 .print-bar__title h1 {
@@ -134,11 +162,13 @@
 
 .print-key-toggle.is-disabled {
   cursor: default;
-  opacity: 0.48;
+  color: var(--ink-faint);
+  opacity: 1;
 }
 
+/* A dead switch is noise, mainly on a phone. Show the note only. */
 .print-key-toggle.is-disabled .switch {
-  background: #d9dee8;
+  display: none;
 }
 
 .print-action {
@@ -241,12 +271,11 @@
   }
 
   .print-bar__back {
-    min-height: 38px;
-    padding: 6px 11px;
-  }
-
-  .print-bar__back span:last-child {
-    display: none;
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+    padding: 6px 10px;
+    font-size: 0.74rem;
   }
 
   .print-bar__eyebrow {
@@ -255,11 +284,18 @@
 
   .print-bar__actions {
     justify-content: space-between;
+    gap: 12px;
+  }
+
+  .print-key-toggle__label {
+    font-size: 0.74rem;
   }
 
   .print-action {
     flex: 1;
+    min-height: 44px;
     justify-content: center;
+    font-size: 0.86rem;
   }
 
   .print-stage {

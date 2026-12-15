@@ -939,6 +939,41 @@ ul, ol {
   padding: 2px 6px 20px;
 }
 
+/* The grade header is the door to that grade's own list page. */
+.level__head-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.level__head-link .level__badge {
+  transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s ease;
+}
+
+.level__head-link .level__heading h3 {
+  transition: color 0.2s ease;
+}
+
+.level__head-link:hover .level__badge,
+.level__head-link:focus-visible .level__badge {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: 0 6px 0 rgba(31, 42, 68, 0.13);
+}
+
+.level__head-link:hover .level__heading h3 {
+  color: var(--level-accent);
+}
+
+.level__head-link:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 8px;
+  border-radius: 18px;
+}
+
 .level__badge {
   display: inline-flex;
   flex-direction: column;
@@ -2701,7 +2736,7 @@ ul, ol {
   padding: 34px 42px 24px;
   border-radius: 18px;
   background:
-    radial-gradient(circle at 90% 8%, var(--ws-accent-soft), transparent 26%),
+    radial-gradient(circle at 90% 8%, var(--ws-accent-soft), rgba(255, 255, 255, 0) 26%),
     #fff;
   color: var(--ink);
   font-family: var(--font-body);
@@ -3585,7 +3620,7 @@ ul, ol {
   min-height: 60px;
   margin-top: 7px;
   border-radius: 7px;
-  background-image: radial-gradient(rgba(31, 42, 68, 0.14) 1px, transparent 1.2px);
+  background-image: radial-gradient(rgba(31, 42, 68, 0.14) 1px, rgba(255, 255, 255, 0) 1.2px);
   background-size: 17px 17px;
 }
 
@@ -3608,7 +3643,7 @@ ul, ol {
   height: 168px;
   margin-top: 7px;
   border-radius: 7px;
-  background-image: radial-gradient(rgba(31, 42, 68, 0.14) 1px, transparent 1.2px);
+  background-image: radial-gradient(rgba(31, 42, 68, 0.14) 1px, rgba(255, 255, 255, 0) 1.2px);
   background-size: 17px 17px;
 }
 
@@ -3616,7 +3651,7 @@ ul, ol {
 
 .worksheet--key {
   background:
-    radial-gradient(circle at 90% 5%, var(--ws-accent-soft), transparent 23%),
+    radial-gradient(circle at 90% 5%, var(--ws-accent-soft), rgba(255, 255, 255, 0) 23%),
     #fff;
 }
 
@@ -3879,6 +3914,10 @@ ul, ol {
     align-items: flex-start;
     gap: 12px;
     padding: 0 2px 16px;
+  }
+
+  .level__head-link {
+    gap: 12px;
   }
 
   .level__badge {
@@ -4391,9 +4430,21 @@ ul, ol {
     margin: 0;
   }
 
+  /* Print pages on phones add a blank trailing page when html/body carry a
+     fixed height or a 100vh min-height. Keep both auto so the sheet alone
+     decides the page count. */
+  html {
+    width: auto;
+    height: auto !important;
+    min-height: 0 !important;
+    background: #fff !important;
+    background-image: none !important;
+  }
+
   body.print-page {
-    width: 210mm;
-    min-height: 297mm;
+    width: auto;
+    height: auto !important;
+    min-height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
     background: #fff !important;
@@ -4419,7 +4470,8 @@ ul, ol {
   #print-area .worksheet {
     display: flex !important;
     width: 210mm;
-    height: 296.8mm;
+    height: 296mm;
+    max-height: 296mm;
     min-height: 0;
     margin: 0 !important;
     padding: 7mm 10.5mm;
@@ -4430,13 +4482,13 @@ ul, ol {
     background-color: #fff !important;
     page-break-inside: avoid;
     break-inside: avoid;
-    page-break-after: always;
-    break-after: page;
   }
 
-  #print-area .worksheet:last-child {
-    page-break-after: auto;
-    break-after: auto;
+  /* Break only between sheets. A trailing break on the last sheet is what
+     adds a blank second page on iOS and Android print engines. */
+  #print-area .worksheet + .worksheet {
+    page-break-before: always;
+    break-before: page;
   }
 
   html,

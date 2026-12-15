@@ -29,6 +29,13 @@ const DEFAULT_ACTIVITY = {
   g1: 'mixed20',
 };
 
+/* Each age band has its own library page. */
+const GRADE_PAGES = {
+  prek: 'prek.html',
+  k: 'kindergarten.html',
+  g1: 'grade1.html',
+};
+
 const state = {
   entry: null,
   result: null,
@@ -43,6 +50,8 @@ const els = {
   frame: $('#print-frame'),
   canvas: $('#print-canvas'),
   printArea: $('#print-area'),
+  back: $('#print-back'),
+  backLabel: $('#print-back-label'),
   title: $('#print-title'),
   eyebrow: $('#print-eyebrow'),
   meta: $('#print-meta'),
@@ -112,7 +121,13 @@ function syncHeader() {
 
   document.title = `${result.title} | SquiggleMath`;
   els.title.textContent = result.title;
+
+  const gradePage = GRADE_PAGES[entry.category] || 'worksheets.html';
   els.eyebrow.textContent = `${result.difficulty.badge} • ${info.label}`;
+  els.eyebrow.href = gradePage;
+  els.eyebrow.setAttribute('aria-label', `See all ${result.difficulty.label} worksheets`);
+  els.back.href = gradePage;
+  els.backLabel.textContent = `All ${result.difficulty.label}`;
 
   const bits = [];
   if (entry.custom) {
